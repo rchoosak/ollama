@@ -322,10 +322,10 @@ func readArrayData[T any](f *File, n uint64) (any, error) {
 	if f.maxArraySize >= 0 && size > f.maxArraySize {
 		var value T
 		width := binary.Size(value)
-		if width <= 0 || size > int(maxInt64())/width {
+		if width <= 0 || uint64(size) > maxInt64()/uint64(width) {
 			return nil, fmt.Errorf("array byte size overflows")
 		}
-		if _, err := io.CopyN(io.Discard, f.reader, int64(size*width)); err != nil {
+		if _, err := io.CopyN(io.Discard, f.reader, int64(size)*int64(width)); err != nil {
 			return nil, err
 		}
 		return skippedArray{size: size}, nil

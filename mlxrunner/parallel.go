@@ -60,5 +60,5 @@ func (r *Runner) configureParallelism() {
 	r.parallel = defaultParallelism(r.fullContextBytes, headroom)
 	slog.Info("MLX automatic parallelism", "parallel", r.parallel, "context_length", r.contextLength,
 		"projected_context_length", parallelContextLength(r.contextLength, r.parallelContext),
-		"full_context_bytes", r.fullContextBytes, "workspace", parallelWorkspace, "headroom", headroom)
+		"full_context_bytes", r.fullContextBytes, "workspace", int64(parallelWorkspace), "headroom", headroom)
 }

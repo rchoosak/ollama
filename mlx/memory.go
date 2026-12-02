@@ -39,7 +39,7 @@ func PrettyBytes(n int) fmt.Stringer {
 		return KibiByte(n)
 	case n < 1<<(3*10):
 		return MebiByte(n)
-	case n < 1<<(4*10):
+	case int64(n) < 1<<(4*10):
 		return GibiByte(n)
 	default:
 		return TebiByte(n)
